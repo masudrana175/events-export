@@ -1,0 +1,184 @@
+/*
+ * MCC Event Calendar Export — front-end styles
+ * Loaded only on event pages for active PRO members.
+ */
+
+/* -----------------------------------------------------------------------
+   Shared wrapper
+----------------------------------------------------------------------- */
+.mccec-export-wrap {
+	display: inline-flex;
+	align-items: center;
+	margin: 1em 0;
+	font-family: inherit;
+	position: relative;
+}
+
+/* -----------------------------------------------------------------------
+   Dropdown style
+----------------------------------------------------------------------- */
+.mccec-dropdown-wrap {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.mccec-export-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	padding: 0.55em 1.1em;
+	background: #1a73e8;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	font-size: 0.95em;
+	font-weight: 600;
+	cursor: pointer;
+	line-height: 1.4;
+	transition: background 0.15s ease;
+}
+
+.mccec-export-toggle:hover,
+.mccec-export-toggle:focus {
+	background: #1558b0;
+	outline: 2px solid #1a73e8;
+	outline-offset: 2px;
+}
+
+.mccec-caret {
+	display: inline-block;
+	width: 0;
+	height: 0;
+	border-left: 4px solid transparent;
+	border-right: 4px solid transparent;
+	border-top: 5px solid currentColor;
+	transition: transform 0.15s ease;
+}
+
+.mccec-export-toggle[aria-expanded="true"] .mccec-caret {
+	transform: rotate(180deg);
+}
+
+.mccec-dropdown-menu {
+	list-style: none;
+	margin: 4px 0 0 0;
+	padding: 6px 0;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	min-width: 200px;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 9999;
+}
+
+.mccec-dropdown-menu[hidden] {
+	display: none;
+}
+
+.mccec-dropdown-menu li {
+	margin: 0;
+	padding: 0;
+}
+
+.mccec-provider-link {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	padding: 0.55em 1em;
+	color: #333;
+	text-decoration: none;
+	font-size: 0.9em;
+	transition: background 0.1s ease;
+}
+
+.mccec-provider-link:hover,
+.mccec-provider-link:focus {
+	background: #f0f4ff;
+	color: #1a73e8;
+	outline: none;
+}
+
+/* -----------------------------------------------------------------------
+   Individual buttons style
+----------------------------------------------------------------------- */
+.mccec-buttons-wrap {
+	gap: 0.5em;
+	flex-wrap: wrap;
+}
+
+.mccec-export-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	padding: 0.5em 1em;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	background: #f9f9f9;
+	color: #333;
+	font-size: 0.88em;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.mccec-export-btn:hover,
+.mccec-export-btn:focus {
+	background: #edf2ff;
+	border-color: #1a73e8;
+	color: #1a73e8;
+	outline: 2px solid #1a73e8;
+	outline-offset: 2px;
+}
+
+/* -----------------------------------------------------------------------
+   Provider icons (inline SVG via data URI)
+----------------------------------------------------------------------- */
+.mccec-provider-icon {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	flex-shrink: 0;
+}
+
+.mccec-icon-google {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 488 512'%3E%3Cpath fill='%234285F4' d='M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z'/%3E%3C/svg%3E");
+}
+
+.mccec-icon-apple {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath fill='%23555' d='M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z'/%3E%3C/svg%3E");
+}
+
+.mccec-icon-outlook {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230078D4' d='M24 7.387v13.476L16.065 24 8 21.234V24H0V6.316l8-1.948V1.5L24 4.276V7.387zm-8.065 14.386V8.5l6.065-1.67v12.67l-6.065 2.273zM1 7.684v15.316h6V8.234L1 7.684zM8 6.572V20.5l7-2.142V5.93L8 6.572zM4.5 10a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z'/%3E%3C/svg%3E");
+}
+
+/* Calendar icon for toggle button */
+.mccec-calendar-icon {
+	display: inline-block;
+	width: 15px;
+	height: 15px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='white' d='M400 64h-48V12c0-6.6-5.4-12-12-12h-8c-6.6 0-12 5.4-12 12v52H128V12c0-6.6-5.4-12-12-12h-8c-6.6 0-12 5.4-12 12v52H48C21.5 64 0 85.5 0 112v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48zm-6 400H54c-3.3 0-6-2.7-6-6V160h352v298c0 3.3-2.7 6-6 6z'/%3E%3C/svg%3E");
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+
+/* -----------------------------------------------------------------------
+   Responsive
+----------------------------------------------------------------------- */
+@media (max-width: 480px) {
+	.mccec-buttons-wrap {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.mccec-export-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
