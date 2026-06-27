@@ -1,0 +1,8 @@
+# OS / editor artefacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# WordPress-generated files that don't belong in source control
+*.log
